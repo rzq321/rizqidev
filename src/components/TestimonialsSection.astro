@@ -1,0 +1,55 @@
+---
+import { testimonials } from '../data/portfolioData';
+---
+
+<section id="testimonials" class="py-16 sm:py-24 bg-white dark:bg-[#0d1322] border-b border-slate-200/80 dark:border-slate-800">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl mb-12 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-amberAccent mb-2" data-i18n="reviews_eyebrow">
+        Ulasan & Pengalaman Kolaborasi
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="reviews_title">
+        Tanggapan Mitra & Pengelola Proyek
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="reviews_desc">
+        Umpan balik langsung dari implementasi sistem web dan perancangan antarmuka di lapangan.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {testimonials.map((item) => (
+        <figure class="reveal flex flex-col justify-between p-7 rounded-2xl bg-canvas dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-semibold text-brand dark:text-indigo-400">
+                {item.project}
+              </span>
+              <span class="text-amberAccent text-sm tracking-tight" aria-label="5 stars">
+                ★★★★★
+              </span>
+            </div>
+
+            <blockquote
+              class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"
+              data-lang-id={`"${item.quoteId}"`}
+              data-lang-en={`"${item.quoteEn}"`}
+            >
+              "{item.quoteId}"
+            </blockquote>
+          </div>
+
+          <figcaption class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+            <p class="text-sm font-bold text-slate-900 dark:text-white">{item.author}</p>
+            <p
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5"
+              data-lang-id={item.roleId}
+              data-lang-en={item.roleEn}
+            >
+              {item.roleId}
+            </p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

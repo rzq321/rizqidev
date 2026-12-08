@@ -1,0 +1,93 @@
+---
+import { skillsList } from '../data/portfolioData';
+
+const marqueeItems = [...skillsList, ...skillsList];
+---
+
+<section id="skills" class="py-16 sm:py-24 bg-white dark:bg-[#0d1322] border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 mb-10 reveal">
+    <p class="text-xs font-bold uppercase tracking-widest text-amberAccent mb-2" data-i18n="skills_eyebrow">
+      Tech Stack & Matriks Kemampuan
+    </p>
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="skills_title">
+      Teknologi & Perangkat Pengembangan
+    </h2>
+    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl" data-i18n="skills_desc">
+      Kombinasi teknologi frontend modern, backend tangguh, manajemen basis data relasional maupun cloud, serta standar pengujian kualitas sistem.
+    </p>
+  </div>
+
+  <!-- Marquee Logo Teknologi Resmi -->
+  <div class="marquee-wrapper marquee-mask relative w-full overflow-hidden py-4">
+    <div class="animate-marquee-track flex items-center gap-6 px-3">
+      {marqueeItems.map((skill, idx) => (
+        <div
+          aria-hidden={idx >= skillsList.length ? 'true' : 'false'}
+          class="flex-shrink-0 flex items-center gap-3.5 px-5 py-3.5 bg-canvas dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-brand/50 transition-colors select-none"
+        >
+          <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+            {skill.iconType === 'devicon' ? (
+              <i class={`${skill.iconClass} text-[28px] leading-none`} />
+            ) : (
+              <svg
+                viewBox={skill.svgViewBox}
+                class="w-7 h-7"
+                fill={skill.svgColor}
+                aria-label={skill.name}
+              >
+                <path d={skill.svgPath} />
+              </svg>
+            )}
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
+              {skill.name}
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight mt-0.5 whitespace-nowrap">
+              {skill.category}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Matriks Kemampuan 3 Kolom -->
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+    <div class="p-6 rounded-2xl bg-canvas dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
+      <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-brand dark:text-indigo-400 flex items-center justify-center font-bold text-sm mb-4">
+        01
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="matrix_1_title">
+        Frontend & UI/UX Design
+      </h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="matrix_1_desc">
+        HTML5, CSS3, Tailwind CSS, Bootstrap 5, JavaScript (ES6+), TypeScript, React, Next.js, Astro, serta perancangan antarmuka berbasis User-Centered Design (UCD) di Figma.
+      </p>
+    </div>
+
+    <div class="p-6 rounded-2xl bg-canvas dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
+      <div class="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amberAccent flex items-center justify-center font-bold text-sm mb-4">
+        02
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="matrix_2_title">
+        Backend & Manajemen Database
+      </h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="matrix_2_desc">
+        PHP, Laravel, C# (ASP.NET MVC & WCF), MySQL, phpMyAdmin, SQL Server, serta Google Firebase (Realtime Database & Cloud Firestore).
+      </p>
+    </div>
+
+    <div class="p-6 rounded-2xl bg-canvas dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
+      <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-brand dark:text-indigo-400 flex items-center justify-center font-bold text-sm mb-4">
+        03
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="matrix_3_title">
+        System Analysis & Quality Assurance
+      </h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="matrix_3_desc">
+        Analisis kebutuhan sistem (SRS, UML, ERD, Draw.io, Archi), Black-Box Testing, Usability Testing, penyusunan manual book, serta deployment via Git, GitHub, Vercel, dan Netlify.
+      </p>
+    </div>
+  </div>
+</section>

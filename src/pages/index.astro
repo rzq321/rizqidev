@@ -1,0 +1,360 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Hero from '../components/Hero.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+import CaseStudyModal from '../components/CaseStudyModal.astro';
+---
+
+<BaseLayout>
+  <Sidebar />
+
+  <div id="main-wrapper" class="sidebar-transition lg:ml-[268px]">
+    <main>
+      <Hero />
+      <SkillsSection />
+      <ProjectsSection />
+      <TestimonialsSection />
+      <ContactSection />
+    </main>
+    <Footer />
+  </div>
+
+  <CaseStudyModal />
+
+  <script>
+    const i18nDict: Record<string, { id: string; en: string }> = {
+      hero_eyebrow: {
+        id: 'Muhammad Rizqi, S.Kom. • System Analyst, QA & Fullstack Developer',
+        en: 'Muhammad Rizqi, S.Kom. • System Analyst, QA & Fullstack Developer',
+      },
+      hero_title: {
+        id: 'Membangun Sistem Web & Produk Digital yang Presisi, Cepat, dan Siap Berkembang.',
+        en: 'Building Web Systems & Digital Products that are Precise, Fast, and Scalable.',
+      },
+      hero_desc: {
+        id: 'Lulusan S1 Sistem Informasi (Universitas Amikom Purwokerto) dengan spesialisasi pada Fullstack Web Development, UI/UX Design, System Analysis, dan Software Quality Assurance. Membantu bisnis mengubah kebutuhan operasional menjadi aplikasi web modern.',
+        en: 'Information Systems graduate (Universitas Amikom Purwokerto) specializing in Fullstack Web Development, UI/UX Design, System Analysis, and Software Quality Assurance. Helping businesses transform operational needs into modern web applications.',
+      },
+      hero_btn_primary: { id: 'Lihat Studi Kasus Real', en: 'Explore Real Case Studies' },
+      hero_btn_secondary: { id: 'Diskusikan Kebutuhan Anda', en: 'Discuss Your Project' },
+      card_focus_label: { id: 'Fokus Utama', en: 'Core Focus' },
+      card_stack_label: { id: 'Arsitektur Andalan', en: 'Primary Stack' },
+      card_loc_val: {
+        id: 'Purwokerto, Jawa Tengah — Remote & On-Site',
+        en: 'Purwokerto, Central Java — Remote & On-Site',
+      },
+      skills_eyebrow: { id: 'Tech Stack & Matriks Kemampuan', en: 'Tech Stack & Skill Matrix' },
+      skills_title: { id: 'Teknologi & Perangkat Pengembangan', en: 'Technologies & Development Tools' },
+      skills_desc: {
+        id: 'Kombinasi teknologi frontend modern, backend tangguh, manajemen basis data relasional maupun cloud, serta standar pengujian kualitas sistem.',
+        en: 'A combination of modern frontend frameworks, robust backends, relational and cloud databases, and structured quality assurance standards.',
+      },
+      matrix_1_title: { id: 'Frontend & UI/UX Design', en: 'Frontend & UI/UX Design' },
+      matrix_1_desc: {
+        id: 'HTML5, CSS3, Tailwind CSS, Bootstrap 5, JavaScript (ES6+), TypeScript, React, Next.js, Astro, serta perancangan antarmuka berbasis User-Centered Design (UCD) di Figma.',
+        en: 'HTML5, CSS3, Tailwind CSS, Bootstrap 5, JavaScript (ES6+), TypeScript, React, Next.js, Astro, and User-Centered Design (UCD) prototyping in Figma.',
+      },
+      matrix_2_title: { id: 'Backend & Manajemen Database', en: 'Backend & Database Management' },
+      matrix_2_desc: {
+        id: 'PHP, Laravel, C# (ASP.NET MVC & WCF), MySQL, phpMyAdmin, SQL Server, serta Google Firebase (Realtime Database & Cloud Firestore).',
+        en: 'PHP, Laravel, C# (ASP.NET MVC & WCF), MySQL, phpMyAdmin, SQL Server, and Google Firebase (Realtime Database & Cloud Firestore).',
+      },
+      matrix_3_title: { id: 'System Analysis & Quality Assurance', en: 'System Analysis & Quality Assurance' },
+      matrix_3_desc: {
+        id: 'Analisis kebutuhan sistem (SRS, UML, ERD, Draw.io, Archi), Black-Box Testing, Usability Testing, penyusunan manual book, serta deployment via Git, GitHub, Vercel, dan Netlify.',
+        en: 'System requirements analysis (SRS, UML, ERD, Draw.io, Archi), Black-Box Testing, Usability Testing, user manual documentation, and deployment via Git, GitHub, Vercel, and Netlify.',
+      },
+      projects_eyebrow: { id: 'Portofolio Terpilih', en: 'Selected Portfolio' },
+      projects_title: { id: 'Studi Kasus Hasil Pengerjaan Real', en: 'Real-World Project Case Studies' },
+      projects_desc: {
+        id: 'Implementasi sistem web, perancangan UI/UX, dan aplikasi terdistribusi yang telah dibangun dan diuji langsung.',
+        en: 'Web systems, UI/UX designs, and distributed applications built and validated in real-world environments.',
+      },
+      btn_case_detail: { id: 'Detail Studi Kasus', en: 'Case Study Details' },
+      reviews_eyebrow: { id: 'Ulasan & Pengalaman Kolaborasi', en: 'Client Reviews & Collaboration' },
+      reviews_title: { id: 'Tanggapan Mitra & Pengelola Proyek', en: 'Feedback from Partners & Project Managers' },
+      reviews_desc: {
+        id: 'Umpan balik langsung dari implementasi sistem web dan perancangan antarmuka di lapangan.',
+        en: 'Direct feedback from real-world web system deployments and UI/UX design collaborations.',
+      },
+      contact_eyebrow: { id: 'Mulai Kolaborasi', en: 'Start a Collaboration' },
+      contact_title: {
+        id: 'Mari Diskusikan Proyek atau Peluang Kerja Sama',
+        en: 'Let’s Discuss Your Project or Career Opportunity',
+      },
+      contact_desc: {
+        id: 'Tersedia untuk pengembangan website bisnis, sistem informasi kustom, perancangan UI/UX Figma, maupun posisi Fullstack Web Developer, System Analyst, dan Quality Assurance.',
+        en: 'Available for business web development, custom information systems, Figma UI/UX design, as well as Fullstack Web Developer, System Analyst, and QA roles.',
+      },
+      btn_copy_email: { id: 'Salin', en: 'Copy' },
+      form_name_label: { id: 'Nama Lengkap / Perusahaan', en: 'Full Name / Company' },
+      form_email_label: { id: 'Alamat Email', en: 'Email Address' },
+      form_topic_label: { id: 'Kebutuhan Proyek / Posisi', en: 'Project Need / Role' },
+      form_msg_label: { id: 'Detail Kebutuhan atau Pesan', en: 'Project Details or Message' },
+      form_submit_btn: { id: 'Kirim Pesan via Email', en: 'Send Message via Email' },
+      modal_problem_label: { id: 'Tantangan & Permasalahan', en: 'Challenge & Problem' },
+      modal_solution_label: { id: 'Solusi & Arsitektur Teknis', en: 'Solution & Technical Architecture' },
+      modal_impact_label: { id: 'Hasil & Dampak Terukur', en: 'Results & Measurable Impact' },
+    };
+
+    let currentLang: 'id' | 'en' = (localStorage.getItem('lang') as 'id' | 'en') || 'id';
+
+    function applyLanguage(lang: 'id' | 'en') {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && i18nDict[key]) {
+          el.textContent = i18nDict[key][lang];
+        }
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-lang-id]').forEach((el) => {
+        const text = lang === 'id' ? el.getAttribute('data-lang-id') : el.getAttribute('data-lang-en');
+        if (text) el.textContent = text;
+      });
+
+      document.querySelectorAll<HTMLElement>('.lang-badge').forEach((badge) => {
+        badge.textContent = lang === 'id' ? 'ID → EN' : 'EN → ID';
+      });
+    }
+
+    applyLanguage(currentLang);
+
+    document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'id' ? 'en' : 'id');
+      });
+    });
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+    });
+
+    const sidebar = document.getElementById('app-sidebar');
+    const mainWrapper = document.getElementById('main-wrapper');
+    const collapseBtn = document.getElementById('sidebar-collapse-btn');
+    const collapseChevron = document.getElementById('collapse-chevron');
+    const mobileOpenBtn = document.getElementById('mobile-menu-open');
+    const mobileCloseBtn = document.getElementById('mobile-menu-close');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+
+    let isCollapsed = false;
+
+    collapseBtn?.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      if (!sidebar || !mainWrapper) return;
+
+      if (isCollapsed) {
+        sidebar.classList.remove('w-[268px]');
+        sidebar.classList.add('w-[84px]');
+        mainWrapper.classList.remove('lg:ml-[268px]');
+        mainWrapper.classList.add('lg:ml-[84px]');
+        collapseChevron?.classList.add('rotate-180');
+        document.querySelectorAll<HTMLElement>('.sidebar-label').forEach((el) => {
+          el.classList.add('opacity-0', 'w-0', 'pointer-events-none');
+        });
+      } else {
+        sidebar.classList.remove('w-[84px]');
+        sidebar.classList.add('w-[268px]');
+        mainWrapper.classList.remove('lg:ml-[84px]');
+        mainWrapper.classList.add('lg:ml-[268px]');
+        collapseChevron?.classList.remove('rotate-180');
+        document.querySelectorAll<HTMLElement>('.sidebar-label').forEach((el) => {
+          el.classList.remove('opacity-0', 'w-0', 'pointer-events-none');
+        });
+      }
+    });
+
+    function openMobileDrawer() {
+      sidebar?.classList.remove('-translate-x-full');
+      mobileBackdrop?.classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      sidebar?.classList.add('-translate-x-full');
+      mobileBackdrop?.classList.add('hidden');
+    }
+
+    mobileOpenBtn?.addEventListener('click', openMobileDrawer);
+    mobileCloseBtn?.addEventListener('click', closeMobileDrawer);
+    mobileBackdrop?.addEventListener('click', closeMobileDrawer);
+
+    document.querySelectorAll('.nav-rail-item').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeMobileDrawer();
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
+
+    window.addEventListener('scroll', () => {
+      let currentId = 'about';
+      sections.forEach((section) => {
+        const top = (section as HTMLElement).offsetTop - 160;
+        if (window.scrollY >= top) {
+          currentId = section.getAttribute('id') || 'about';
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const indicator = link.querySelector('.active-indicator');
+        if (link.getAttribute('data-nav-link') === currentId) {
+          link.classList.add('bg-indigo-50/80', 'dark:bg-indigo-950/50', 'text-brand', 'dark:text-indigo-400', 'font-semibold');
+          indicator?.classList.remove('opacity-0');
+        } else {
+          link.classList.remove('bg-indigo-50/80', 'dark:bg-indigo-950/50', 'text-brand', 'dark:text-indigo-400', 'font-semibold');
+          indicator?.classList.add('opacity-0');
+        }
+      });
+    });
+
+    const modal = document.getElementById('case-study-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const projectId = btn.getAttribute('data-open-modal');
+        const studies = (window as any).__CASE_STUDIES__ || [];
+        const study = studies.find((s: any) => s.id === projectId);
+        if (!study || !modal) return;
+
+        const catEl = document.getElementById('modal-category');
+        const titleEl = document.getElementById('modal-title');
+        const probEl = document.getElementById('modal-problem');
+        const solEl = document.getElementById('modal-solution');
+        const impEl = document.getElementById('modal-impact');
+        const stackEl = document.getElementById('modal-stack');
+        const galleryEl = document.getElementById('modal-gallery');
+        const primLink = document.getElementById('modal-primary-link') as HTMLAnchorElement | null;
+        const secLink = document.getElementById('modal-secondary-link') as HTMLAnchorElement | null;
+
+        if (catEl) catEl.textContent = currentLang === 'id' ? study.categoryId : study.categoryEn;
+        if (titleEl) titleEl.textContent = currentLang === 'id' ? study.titleId : study.titleEn;
+        if (probEl) probEl.textContent = currentLang === 'id' ? study.problemId : study.problemEn;
+        if (solEl) solEl.textContent = currentLang === 'id' ? study.solutionId : study.solutionEn;
+
+        if (galleryEl) {
+          if (study.id === 'nylekitho') {
+            galleryEl.innerHTML = `
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                <div class="sm:col-span-8 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white">
+                  <img src="/assets/e-menu-admin.jpg" alt="Dashboard Admin POS" class="w-full h-48 object-cover object-top" />
+                  <p class="px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">Dashboard Kasir POS (Admin)</p>
+                </div>
+                <div class="sm:col-span-4 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white">
+                  <img src="/assets/e-menu-pelanggan.jpg" alt="E-Menu Pelanggan" class="w-full h-48 object-cover object-top" />
+                  <p class="px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">Tampilan E-Menu QR Pelanggan</p>
+                </div>
+              </div>
+            `;
+            galleryEl.classList.remove('hidden');
+          } else if (study.id === 'situsindo') {
+            galleryEl.innerHTML = `
+              <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                <img src="/assets/situsindo-mockup.jpg" alt="Mockup CV Situsindo Prima" class="w-full max-h-64 object-cover object-top" />
+                <p class="px-4 py-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">UI Redesign Mockup — CV. Situsindo Prima (Figma)</p>
+              </div>
+            `;
+            galleryEl.classList.remove('hidden');
+          } else {
+            galleryEl.innerHTML = '';
+            galleryEl.classList.add('hidden');
+          }
+        }
+
+        if (impEl) {
+          const impacts = currentLang === 'id' ? study.impactId : study.impactEn;
+          impEl.innerHTML = impacts.map((item: string) => `<li>${item}</li>`).join('');
+        }
+
+        if (stackEl) {
+          stackEl.innerHTML = study.stack
+            .map(
+              (tech: string) =>
+                `<span class="px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-md">${tech}</span>`
+            )
+            .join('');
+        }
+
+        if (primLink) {
+          primLink.href = study.liveUrl;
+          primLink.textContent = currentLang === 'id' ? study.buttonLabelId : study.buttonLabelEn;
+        }
+
+        if (secLink) {
+          if (study.secondaryUrl) {
+            secLink.href = study.secondaryUrl;
+            secLink.textContent = currentLang === 'id' ? study.secondaryLabelId : study.secondaryLabelEn;
+            secLink.classList.remove('hidden');
+          } else {
+            secLink.classList.add('hidden');
+          }
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    function closeModal() {
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+    }
+
+    closeModalBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById('copy-email-btn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      navigator.clipboard.writeText('kontak@rizqidev.com');
+      btn.textContent = currentLang === 'id' ? 'Tersalin!' : 'Copied!';
+      setTimeout(() => {
+        btn.textContent = currentLang === 'id' ? 'Salin' : 'Copy';
+      }, 2000);
+    });
+
+    document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('sender-name') as HTMLInputElement)?.value || '';
+      const email = (document.getElementById('sender-email') as HTMLInputElement)?.value || '';
+      const topic = (document.getElementById('project-type') as HTMLSelectElement)?.value || '';
+      const message = (document.getElementById('sender-message') as HTMLTextAreaElement)?.value || '';
+
+      const subject = encodeURIComponent(`[Portofolio rizqidev.com] ${topic} - ${name}`);
+      const body = encodeURIComponent(
+        `Nama: ${name}
+Email: ${email}
+Kebutuhan: ${topic}
+
+Pesan:
+${message}`
+      );
+      window.location.href = `mailto:kontak@rizqidev.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>

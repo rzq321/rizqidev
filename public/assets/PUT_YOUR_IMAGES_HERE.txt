@@ -1,0 +1,5 @@
+Letakkan 4 file gambar Anda di folder ini (public/assets/) dengan nama persis berikut:
+1. profile.jpg
+2. e-menu-admin.jpg
+3. e-menu-pelanggan.jpg
+4. situsindo-mockup.jpg
