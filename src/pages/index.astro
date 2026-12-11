@@ -482,6 +482,17 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
               secLink.title = study.posCredentials.map((c: any) => `${c.role}: ${c.username} / ${c.password}`).join('; ');
               secLink.classList.remove('hidden');
             }
+
+            const credToggle = document.getElementById('modal-cred-toggle');
+            const credBox = document.getElementById('modal-cred-box');
+            const credList = document.getElementById('modal-cred-list');
+            if (credToggle && credBox && credList && study.posCredentials && study.posCredentials.length > 0) {
+              credList.innerHTML = study.posCredentials.map((c: any) => `<li>${c.role}: ${c.username} / ${c.password}</li>`).join('');
+              credToggle.classList.remove('hidden');
+            } else if (credToggle) {
+              credToggle.classList.add('hidden');
+              credBox?.classList.add('hidden');
+            }
           } else {
             primLink.href = study.liveUrl;
             primLink.textContent = currentLang === 'id' ? study.buttonLabelId : study.buttonLabelEn;
@@ -511,6 +522,13 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
     closeModalBtn?.addEventListener('click', closeModal);
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
+    });
+
+    document.getElementById('modal-cred-toggle')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const box = document.getElementById('modal-cred-box');
+      if (box) box.classList.toggle('hidden');
     });
 
     document.getElementById('copy-email-btn')?.addEventListener('click', (e) => {
