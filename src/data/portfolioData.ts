@@ -29,6 +29,11 @@ export interface CaseStudy {
   secondaryLabelEn?: string;
   buttonLabelId: string;
   buttonLabelEn: string;
+  // Optional: for nylekitho dual-app buttons
+  posUrl?: string;
+  posLabelId?: string;
+  posLabelEn?: string;
+  posCredentials?: { role: string; username: string; password: string }[];
   previewType: 'nylekitho' | 'situsindo' | 'tjakra' | 'courtfinderr';
 }
 
@@ -106,8 +111,15 @@ export const caseStudies: CaseStudy[] = [
     secondaryUrl: 'https://nylekithopos.netlify.app',
     secondaryLabelId: 'Buka Dashboard POS',
     secondaryLabelEn: 'Open POS Dashboard',
-    buttonLabelId: 'Periksa Situs/UI',
-    buttonLabelEn: 'Inspect Live Site/UI',
+    posUrl: 'https://nylekithopos.netlify.app',
+    posLabelId: 'Sistem Manajemen / POS',
+    posLabelEn: 'Management System / POS',
+    posCredentials: [
+      { role: 'Admin', username: 'admin', password: 'admin321' },
+      { role: 'Kasir', username: 'kasir', password: '123456' },
+    ],
+    buttonLabelId: 'E-Menu Pelanggan',
+    buttonLabelEn: 'Customer E-Menu',
     previewType: 'nylekitho',
   },
   {

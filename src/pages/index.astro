@@ -13,7 +13,7 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
 <BaseLayout>
   <Sidebar />
 
-  <div id="main-wrapper" class="sidebar-transition lg:ml-[268px]">
+  <div id="main-wrapper" class="sidebar-transition lg:ml-[268px] lg:pb-0 pb-[84px]">
     <main>
       <Hero />
       <SkillsSection />
@@ -28,10 +28,6 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
 
   <script>
     const i18nDict: Record<string, { id: string; en: string }> = {
-      hero_eyebrow: {
-        id: 'Muhammad Rizqi, S.Kom. • System Analyst, QA & Fullstack Developer',
-        en: 'Muhammad Rizqi, S.Kom. • System Analyst, QA & Fullstack Developer',
-      },
       hero_title: {
         id: 'Membangun Sistem Web & Produk Digital yang Presisi, Cepat, dan Siap Berkembang.',
         en: 'Building Web Systems & Digital Products that are Precise, Fast, and Scalable.',
@@ -72,8 +68,8 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
       projects_eyebrow: { id: 'Portofolio Terpilih', en: 'Selected Portfolio' },
       projects_title: { id: 'Studi Kasus Hasil Pengerjaan Real', en: 'Real-World Project Case Studies' },
       projects_desc: {
-        id: 'Implementasi sistem web, perancangan UI/UX, dan aplikasi terdistribusi yang telah dibangun dan diuji langsung.',
-        en: 'Web systems, UI/UX designs, and distributed applications built and validated in real-world environments.',
+        id: 'Implementasi sistem web, perancangan UI/UX, dan aplikasi terdistribusi yang telah dibangun.',
+        en: 'Web systems, UI/UX designs, and distributed applications built and deployed.',
       },
       btn_case_detail: { id: 'Detail Studi Kasus', en: 'Case Study Details' },
       reviews_eyebrow: { id: 'Ulasan & Pengalaman Kolaborasi', en: 'Client Reviews & Collaboration' },
@@ -144,92 +140,285 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
     const mainWrapper = document.getElementById('main-wrapper');
     const collapseBtn = document.getElementById('sidebar-collapse-btn');
     const collapseChevron = document.getElementById('collapse-chevron');
-    const mobileOpenBtn = document.getElementById('mobile-menu-open');
-    const mobileCloseBtn = document.getElementById('mobile-menu-close');
-    const mobileBackdrop = document.getElementById('mobile-backdrop');
 
     let isCollapsed = false;
 
-    collapseBtn?.addEventListener('click', () => {
-      isCollapsed = !isCollapsed;
-      if (!sidebar || !mainWrapper) return;
+    function setCollapsed(collapsed: boolean) {
+      isCollapsed = collapsed;
+      if (!sidebar || !mainWrapper || !collapseBtn || !collapseChevron) return;
 
-      if (isCollapsed) {
+      if (collapsed) {
         sidebar.classList.remove('w-[268px]');
         sidebar.classList.add('w-[84px]');
         mainWrapper.classList.remove('lg:ml-[268px]');
         mainWrapper.classList.add('lg:ml-[84px]');
-        collapseChevron?.classList.add('rotate-180');
-        document.querySelectorAll<HTMLElement>('.sidebar-label').forEach((el) => {
-          el.classList.add('opacity-0', 'w-0', 'pointer-events-none');
-        });
+        collapseChevron.classList.add('rotate-180');
+        collapseBtn.setAttribute('aria-expanded', 'true');
+        sidebar.setAttribute('data-collapsed', 'true');
       } else {
         sidebar.classList.remove('w-[84px]');
         sidebar.classList.add('w-[268px]');
         mainWrapper.classList.remove('lg:ml-[84px]');
         mainWrapper.classList.add('lg:ml-[268px]');
-        collapseChevron?.classList.remove('rotate-180');
-        document.querySelectorAll<HTMLElement>('.sidebar-label').forEach((el) => {
-          el.classList.remove('opacity-0', 'w-0', 'pointer-events-none');
-        });
+        collapseChevron.classList.remove('rotate-180');
+        collapseBtn.setAttribute('aria-expanded', 'false');
+        sidebar.setAttribute('data-collapsed', 'false');
+      }
+    }
+
+    collapseBtn?.addEventListener('click', () => {
+      setCollapsed(!isCollapsed);
+    });
+
+    // Keyboard support for collapse button
+    collapseBtn?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setCollapsed(!isCollapsed);
       }
     });
 
-    function openMobileDrawer() {
-      sidebar?.classList.remove('-translate-x-full');
-      mobileBackdrop?.classList.remove('hidden');
-    }
-
-    function closeMobileDrawer() {
-      sidebar?.classList.add('-translate-x-full');
-      mobileBackdrop?.classList.add('hidden');
-    }
-
-    mobileOpenBtn?.addEventListener('click', openMobileDrawer);
-    mobileCloseBtn?.addEventListener('click', closeMobileDrawer);
-    mobileBackdrop?.addEventListener('click', closeMobileDrawer);
-
     document.querySelectorAll('.nav-rail-item').forEach((link) => {
       link.addEventListener('click', () => {
-        if (window.innerWidth < 1024) closeMobileDrawer();
+        if (window.innerWidth < 1024) {
+          // Bottom nav handles mobile, no drawer needed
+        }
       });
     });
 
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+    // ===== ENHANCED ANIMATIONS =====
+    
+    // 1. Initial Page Load - Staggered Entrance
+    function initEntranceAnimations() {
+      const entranceElements = document.querySelectorAll<HTMLElement>('.entrance');
+      entranceElements.forEach((el, i) => {
+        // Animation delays are handled via CSS classes
+        el.style.opacity = '0';
+        // Force reflow then trigger
+        requestAnimationFrame(() => {
+          el.style.opacity = '';
+        });
+      });
+    }
+
+    // 2. Enhanced Scroll Reveal (both directions)
+    function initScrollReveal() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              // Unobserve after activation for performance
+              revealObserver.unobserve(entry.target);
+            } else if (!prefersReduced) {
+              // Optional: re-hide when scrolling up (for re-animation)
+              // entry.target.classList.remove('active');
+            }
+          });
+        },
+        { 
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      // Observe all reveal elements
+      document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => {
+        revealObserver.observe(el);
+      });
+
+      // 3. Staggered card animations within grids
+      const staggerObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              staggerObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -20px 0px' }
+      );
+
+      document.querySelectorAll('.reveal-stagger').forEach((el) => {
+        staggerObserver.observe(el);
+      });
+
+      // 4. Progress bar animation on skills section - smooth, responsive, re-animates on scroll up/down
+      const progressObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Target the actual progress bar fill elements (.progress-fill)
+              const bars = entry.target.querySelectorAll<HTMLDivElement>('.progress-fill');
+              bars.forEach((bar, i) => {
+                // Read target from data-pct attribute
+                const targetWidth = `${bar.dataset.pct}%`;
+                // Reset to 0 first with a tiny delay for browser to process
+                bar.style.width = '0%';
+                // Use requestAnimationFrame for smooth start
+                requestAnimationFrame(() => {
+                  setTimeout(() => {
+                    bar.style.width = targetWidth;
+                  }, 50 + i * 60); // Faster stagger
+                });
+              });
+              // Don't unobserve - allow re-animation on scroll up/down
+            } else {
+              // Reset when leaving viewport for re-animation
+              const bars = entry.target.querySelectorAll<HTMLDivElement>('.progress-fill');
+              bars.forEach((bar) => {
+                bar.style.width = '0%';
+              });
+            }
+          });
+        },
+        { 
+          threshold: 0.1, // Trigger earlier
+          rootMargin: '0px 0px 0px 0px' // No margin, trigger exactly at viewport edge
+        }
+      );
+
+      document.querySelectorAll('.progress-bar').forEach((el) => {
+        progressObserver.observe(el);
+      });
+
+      // 5. Subtle parallax on hero/profile image
+      if (!prefersReduced) {
+        const parallaxElements = document.querySelectorAll('.parallax-slow');
+        let ticking = false;
+        
+        function updateParallax() {
+          const scrollY = window.scrollY;
+          parallaxElements.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const speed = 0.15;
+            const yPos = -(scrollY - rect.top) * speed;
+            el.style.transform = `translate3d(0, ${yPos}px, 0)`;
+          });
+          ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    }
+
+    // 6. Smooth nav active indicator
+    function initNavSpy() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
+      let currentId = 'about';
+
+      function updateNav() {
+        let newId = 'about';
+        sections.forEach((section) => {
+          const top = (section as HTMLElement).offsetTop - 180;
+          if (window.scrollY >= top) {
+            newId = section.getAttribute('id') || 'about';
           }
         });
-      },
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
-
-    window.addEventListener('scroll', () => {
-      let currentId = 'about';
-      sections.forEach((section) => {
-        const top = (section as HTMLElement).offsetTop - 160;
-        if (window.scrollY >= top) {
-          currentId = section.getAttribute('id') || 'about';
+        if (newId !== currentId) {
+          currentId = newId;
+          navLinks.forEach((link) => {
+            const indicator = link.querySelector('.active-indicator');
+            const isActive = link.getAttribute('data-nav-link') === currentId;
+            link.classList.toggle('bg-brand/10', isActive);
+            link.classList.toggle('dark:bg-brand/20', isActive);
+            link.classList.toggle('text-brand', isActive);
+            link.classList.toggle('dark:text-brand-light', isActive);
+            link.classList.toggle('font-semibold', isActive);
+            indicator?.classList.toggle('opacity-0', !isActive);
+          });
         }
-      });
+      }
 
-      navLinks.forEach((link) => {
-        const indicator = link.querySelector('.active-indicator');
-        if (link.getAttribute('data-nav-link') === currentId) {
-          link.classList.add('bg-indigo-50/80', 'dark:bg-indigo-950/50', 'text-brand', 'dark:text-indigo-400', 'font-semibold');
-          indicator?.classList.remove('opacity-0');
-        } else {
-          link.classList.remove('bg-indigo-50/80', 'dark:bg-indigo-950/50', 'text-brand', 'dark:text-indigo-400', 'font-semibold');
-          indicator?.classList.add('opacity-0');
-        }
+      // Throttled scroll listener
+      let scrollTimer: number | null = null;
+      window.addEventListener('scroll', () => {
+        if (scrollTimer) return;
+        scrollTimer = window.setTimeout(() => {
+          updateNav();
+          scrollTimer = null;
+        }, 16);
+      }, { passive: true });
+    }
+
+    // 7. Button ripple effect
+    function initButtonRipple() {
+      document.querySelectorAll('.btn-ripple, a[href^="#"], button[type="submit"]').forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+          const rect = this.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const ripple = document.createElement('span');
+          ripple.style.cssText = `
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.3;
+            pointer-events: none;
+            left: ${x}px;
+            top: ${y}px;
+            transform: translate(-50%, -50%) scale(0);
+            animation: ripple 0.5s ease-out forwards;
+          `;
+          
+          this.style.position = 'relative';
+          this.style.overflow = 'hidden';
+          this.appendChild(ripple);
+          
+          setTimeout(() => ripple.remove(), 500);
+        });
       });
-    });
+    }
+
+    // 8. Smooth counter animation for stats
+    function initCounters() {
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const counters = entry.target.querySelectorAll<HTMLElement>('[data-counter]');
+              counters.forEach((counter) => {
+                const target = parseInt(counter.dataset.counter || '0', 10);
+                const duration = 1500;
+                const step = (now: number) => {
+                  const progress = Math.min(now / duration, 1);
+                  const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                  counter.textContent = Math.floor(target * eased).toLocaleString();
+                  if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+              });
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      document.querySelectorAll('[data-counter-container]').forEach((el) => {
+        counterObserver.observe(el);
+      });
+    }
+
+    // Initialize all animations
+    initEntranceAnimations();
+    initScrollReveal();
+    initNavSpy();
+    initButtonRipple();
+    initCounters();
 
     const modal = document.getElementById('case-study-modal');
     const closeModalBtn = document.getElementById('close-modal-btn');
@@ -300,17 +489,30 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
         }
 
         if (primLink) {
-          primLink.href = study.liveUrl;
-          primLink.textContent = currentLang === 'id' ? study.buttonLabelId : study.buttonLabelEn;
-        }
-
-        if (secLink) {
-          if (study.secondaryUrl) {
-            secLink.href = study.secondaryUrl;
-            secLink.textContent = currentLang === 'id' ? study.secondaryLabelId : study.secondaryLabelEn;
-            secLink.classList.remove('hidden');
+          if (study.id === 'nylekitho' && study.posUrl && study.posCredentials && study.posCredentials.length > 0) {
+            primLink.href = study.liveUrl;
+            primLink.textContent = currentLang === 'id' ? study.buttonLabelId : study.buttonLabelEn;
+            
+            // Update secondary link for POS with credentials in title
+            if (secLink) {
+              secLink.href = study.posUrl;
+              secLink.textContent = currentLang === 'id' ? study.posLabelId : study.posLabelEn;
+              secLink.title = study.posCredentials.map(c => `${c.role}: ${c.username} / ${c.password}`).join('; ');
+              secLink.classList.remove('hidden');
+            }
           } else {
-            secLink.classList.add('hidden');
+            primLink.href = study.liveUrl;
+            primLink.textContent = currentLang === 'id' ? study.buttonLabelId : study.buttonLabelEn;
+
+            if (secLink) {
+              if (study.secondaryUrl) {
+                secLink.href = study.secondaryUrl;
+                secLink.textContent = currentLang === 'id' ? study.secondaryLabelId : study.secondaryLabelEn;
+                secLink.classList.remove('hidden');
+              } else {
+                secLink.classList.add('hidden');
+              }
+            }
           }
         }
 
@@ -331,7 +533,7 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
 
     document.getElementById('copy-email-btn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget as HTMLButtonElement;
-      navigator.clipboard.writeText('kontak@rizqidev.com');
+      navigator.clipboard.writeText('muhammadrzq4321@gmail.com');
       btn.textContent = currentLang === 'id' ? 'Tersalin!' : 'Copied!';
       setTimeout(() => {
         btn.textContent = currentLang === 'id' ? 'Salin' : 'Copy';
@@ -345,7 +547,7 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
       const topic = (document.getElementById('project-type') as HTMLSelectElement)?.value || '';
       const message = (document.getElementById('sender-message') as HTMLTextAreaElement)?.value || '';
 
-      const subject = encodeURIComponent(`[Portofolio rizqidev.com] ${topic} - ${name}`);
+      const subject = encodeURIComponent(`[Portofolio rizqidev] ${topic} - ${name}`);
       const body = encodeURIComponent(
         `Nama: ${name}
 Email: ${email}
@@ -354,7 +556,7 @@ Kebutuhan: ${topic}
 Pesan:
 ${message}`
       );
-      window.location.href = `mailto:kontak@rizqidev.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:muhammadrzq4321@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
 </BaseLayout>

@@ -11,8 +11,9 @@ export default {
         canvas: '#f8fafc',
         ink: '#0f172a',
         brand: {
-          DEFAULT: '#4f46e5',
-          dark: '#4338ca',
+          DEFAULT: '#0d9488',
+          light: '#14b8a6',
+          dark: '#0f766e',
         },
         amberAccent: '#d97706',
       },

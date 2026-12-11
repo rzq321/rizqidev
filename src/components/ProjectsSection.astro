@@ -12,13 +12,13 @@ import { caseStudies } from '../data/portfolioData';
         Studi Kasus Hasil Pengerjaan Real
       </h2>
       <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="projects_desc">
-        Implementasi sistem web, perancangan UI/UX, dan aplikasi terdistribusi yang telah dibangun dan diuji langsung.
+        Implementasi sistem web, perancangan UI/UX, dan aplikasi terdistribusi yang telah dibangun.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-stagger">
       {caseStudies.map((project) => (
-        <article class="reveal flex flex-col justify-between bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm hover:border-brand/50 transition-all group">
+        <article class="reveal card-lift flex flex-col justify-between bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm hover:border-brand/50 transition-all group">
           <div>
             <!-- Browser Bar -->
             <div class="bg-slate-100 dark:bg-slate-800/90 px-4 py-2.5 border-b border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between">
@@ -157,16 +157,46 @@ import { caseStudies } from '../data/portfolioData';
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-brand hover:bg-brand-dark rounded-lg transition-colors"
-                data-lang-id={project.buttonLabelId}
-                data-lang-en={project.buttonLabelEn}
-              >
-                {project.buttonLabelId}
-              </a>
+              {project.id === 'nylekitho' ? (
+                <>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-brand hover:bg-brand-dark rounded-lg transition-colors"
+                    data-lang-id={project.buttonLabelId}
+                    data-lang-en={project.buttonLabelEn}
+                  >
+                    {project.buttonLabelId}
+                  </a>
+                  {project.posUrl && project.posCredentials && project.posCredentials.length > 0 && (
+                    <a
+                      href={project.posUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 hover:border-brand rounded-lg transition-all"
+                      data-lang-id={project.posLabelId}
+                      data-lang-en={project.posLabelEn}
+                      title={project.posCredentials.map(c => `${c.role}: ${c.username} / ${c.password}`).join('; ')}
+                    >
+                      {project.posLabelId}
+                    </a>
+                  )}
+                </>
+              ) : (
+                <>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-brand hover:bg-brand-dark rounded-lg transition-colors"
+                    data-lang-id={project.buttonLabelId}
+                    data-lang-en={project.buttonLabelEn}
+                  >
+                    {project.buttonLabelId}
+                  </a>
+                </>
+              )}
 
               <button
                 type="button"
