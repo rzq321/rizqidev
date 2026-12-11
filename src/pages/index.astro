@@ -13,7 +13,7 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
 <BaseLayout>
   <Sidebar />
 
-  <div id="main-wrapper" class="sidebar-transition lg:ml-[268px] lg:pb-0 pb-[84px]">
+  <div id="main-wrapper" class="sidebar-transition lg:ml-[248px] lg:pb-0 pb-[76px]">
     <main>
       <Hero />
       <SkillsSection />
@@ -117,7 +117,12 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
       });
 
       document.querySelectorAll<HTMLElement>('.lang-badge').forEach((badge) => {
-        badge.textContent = lang === 'id' ? 'ID → EN' : 'EN → ID';
+        const isMobileHeader = badge.closest('header') !== null;
+        if (isMobileHeader) {
+          badge.textContent = lang === 'id' ? 'ID' : 'EN';
+        } else {
+          badge.textContent = lang === 'id' ? 'ID → EN' : 'EN → ID';
+        }
       });
     }
 
@@ -141,36 +146,40 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
     const collapseBtn = document.getElementById('sidebar-collapse-btn');
     const collapseChevron = document.getElementById('collapse-chevron');
 
-    let isCollapsed = false;
+    let isCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
 
     function setCollapsed(collapsed: boolean) {
       isCollapsed = collapsed;
+      localStorage.setItem('sidebar-collapsed', String(collapsed));
       if (!sidebar || !mainWrapper || !collapseBtn || !collapseChevron) return;
 
       if (collapsed) {
-        sidebar.classList.remove('w-[268px]');
-        sidebar.classList.add('w-[84px]');
-        mainWrapper.classList.remove('lg:ml-[268px]');
-        mainWrapper.classList.add('lg:ml-[84px]');
+        sidebar.classList.remove('lg:w-[248px]');
+        sidebar.classList.add('lg:w-[76px]');
+        mainWrapper.classList.remove('lg:ml-[248px]');
+        mainWrapper.classList.add('lg:ml-[76px]');
         collapseChevron.classList.add('rotate-180');
-        collapseBtn.setAttribute('aria-expanded', 'true');
+        collapseBtn.setAttribute('aria-expanded', 'false');
         sidebar.setAttribute('data-collapsed', 'true');
       } else {
-        sidebar.classList.remove('w-[84px]');
-        sidebar.classList.add('w-[268px]');
-        mainWrapper.classList.remove('lg:ml-[84px]');
-        mainWrapper.classList.add('lg:ml-[268px]');
+        sidebar.classList.remove('lg:w-[76px]');
+        sidebar.classList.add('lg:w-[248px]');
+        mainWrapper.classList.remove('lg:ml-[76px]');
+        mainWrapper.classList.add('lg:ml-[248px]');
         collapseChevron.classList.remove('rotate-180');
-        collapseBtn.setAttribute('aria-expanded', 'false');
+        collapseBtn.setAttribute('aria-expanded', 'true');
         sidebar.setAttribute('data-collapsed', 'false');
       }
+    }
+
+    if (isCollapsed) {
+      setCollapsed(true);
     }
 
     collapseBtn?.addEventListener('click', () => {
       setCollapsed(!isCollapsed);
     });
 
-    // Keyboard support for collapse button
     collapseBtn?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -178,96 +187,54 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
       }
     });
 
-    document.querySelectorAll('.nav-rail-item').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth < 1024) {
-          // Bottom nav handles mobile, no drawer needed
-        }
-      });
-    });
-
     // ===== ENHANCED ANIMATIONS =====
-    
-    // 1. Initial Page Load - Staggered Entrance
     function initEntranceAnimations() {
       const entranceElements = document.querySelectorAll<HTMLElement>('.entrance');
-      entranceElements.forEach((el, i) => {
-        // Animation delays are handled via CSS classes
+      entranceElements.forEach((el) => {
         el.style.opacity = '0';
-        // Force reflow then trigger
         requestAnimationFrame(() => {
           el.style.opacity = '';
         });
       });
     }
 
-    // 2. Enhanced Scroll Reveal (both directions)
     function initScrollReveal() {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
+
       const revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('active');
-              // Unobserve after activation for performance
               revealObserver.unobserve(entry.target);
-            } else if (!prefersReduced) {
-              // Optional: re-hide when scrolling up (for re-animation)
-              // entry.target.classList.remove('active');
             }
           });
         },
-        { 
+        {
           threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
+          rootMargin: '0px 0px -40px 0px',
         }
       );
 
-      // Observe all reveal elements
       document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => {
         revealObserver.observe(el);
       });
 
-      // 3. Staggered card animations within grids
-      const staggerObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-              staggerObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: '0px 0px -20px 0px' }
-      );
-
-      document.querySelectorAll('.reveal-stagger').forEach((el) => {
-        staggerObserver.observe(el);
-      });
-
-      // 4. Progress bar animation on skills section - smooth, responsive, re-animates on scroll up/down
       const progressObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              // Target the actual progress bar fill elements (.progress-fill)
               const bars = entry.target.querySelectorAll<HTMLDivElement>('.progress-fill');
               bars.forEach((bar, i) => {
-                // Read target from data-pct attribute
                 const targetWidth = `${bar.dataset.pct}%`;
-                // Reset to 0 first with a tiny delay for browser to process
                 bar.style.width = '0%';
-                // Use requestAnimationFrame for smooth start
                 requestAnimationFrame(() => {
                   setTimeout(() => {
                     bar.style.width = targetWidth;
-                  }, 50 + i * 60); // Faster stagger
+                  }, 50 + i * 60);
                 });
               });
-              // Don't unobserve - allow re-animation on scroll up/down
             } else {
-              // Reset when leaving viewport for re-animation
               const bars = entry.target.querySelectorAll<HTMLDivElement>('.progress-fill');
               bars.forEach((bar) => {
                 bar.style.width = '0%';
@@ -275,9 +242,9 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
             }
           });
         },
-        { 
-          threshold: 0.1, // Trigger earlier
-          rootMargin: '0px 0px 0px 0px' // No margin, trigger exactly at viewport edge
+        {
+          threshold: 0.1,
+          rootMargin: '0px 0px 0px 0px',
         }
       );
 
@@ -285,11 +252,10 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
         progressObserver.observe(el);
       });
 
-      // 5. Subtle parallax on hero/profile image
       if (!prefersReduced) {
-        const parallaxElements = document.querySelectorAll('.parallax-slow');
+        const parallaxElements = document.querySelectorAll<HTMLElement>('.parallax-slow');
         let ticking = false;
-        
+
         function updateParallax() {
           const scrollY = window.scrollY;
           parallaxElements.forEach((el) => {
@@ -301,20 +267,39 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
           ticking = false;
         }
 
-        window.addEventListener('scroll', () => {
-          if (!ticking) {
-            requestAnimationFrame(updateParallax);
-            ticking = true;
-          }
-        }, { passive: true });
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              requestAnimationFrame(updateParallax);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
       }
     }
 
-    // 6. Smooth nav active indicator
     function initNavSpy() {
       const sections = document.querySelectorAll('section[id]');
       const navLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
-      let currentId = 'about';
+      let currentId = '';
+
+      function applyActiveNav(activeId: string) {
+        navLinks.forEach((link) => {
+          const indicator = link.querySelector('.active-indicator');
+          const icon = link.querySelector('svg');
+          const isActive = link.getAttribute('data-nav-link') === activeId;
+          link.classList.toggle('bg-brand/10', isActive);
+          link.classList.toggle('dark:bg-brand/20', isActive);
+          link.classList.toggle('text-brand', isActive);
+          link.classList.toggle('dark:text-brand-light', isActive);
+          link.classList.toggle('font-semibold', isActive);
+          icon?.classList.toggle('text-brand', isActive);
+          icon?.classList.toggle('dark:text-brand-light', isActive);
+          indicator?.classList.toggle('opacity-0', !isActive);
+        });
+      }
 
       function updateNav() {
         let newId = 'about';
@@ -327,38 +312,34 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
 
         if (newId !== currentId) {
           currentId = newId;
-          navLinks.forEach((link) => {
-            const indicator = link.querySelector('.active-indicator');
-            const isActive = link.getAttribute('data-nav-link') === currentId;
-            link.classList.toggle('bg-brand/10', isActive);
-            link.classList.toggle('dark:bg-brand/20', isActive);
-            link.classList.toggle('text-brand', isActive);
-            link.classList.toggle('dark:text-brand-light', isActive);
-            link.classList.toggle('font-semibold', isActive);
-            indicator?.classList.toggle('opacity-0', !isActive);
-          });
+          applyActiveNav(currentId);
         }
       }
 
-      // Throttled scroll listener
+      updateNav();
+
       let scrollTimer: number | null = null;
-      window.addEventListener('scroll', () => {
-        if (scrollTimer) return;
-        scrollTimer = window.setTimeout(() => {
-          updateNav();
-          scrollTimer = null;
-        }, 16);
-      }, { passive: true });
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (scrollTimer) return;
+          scrollTimer = window.setTimeout(() => {
+            updateNav();
+            scrollTimer = null;
+          }, 16);
+        },
+        { passive: true }
+      );
     }
 
-    // 7. Button ripple effect
     function initButtonRipple() {
       document.querySelectorAll('.btn-ripple, a[href^="#"], button[type="submit"]').forEach((btn) => {
         btn.addEventListener('click', function (e) {
-          const rect = this.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          
+          const mouseEvent = e as MouseEvent;
+          const rect = (this as HTMLElement).getBoundingClientRect();
+          const x = mouseEvent.clientX - rect.left;
+          const y = mouseEvent.clientY - rect.top;
+
           const ripple = document.createElement('span');
           ripple.style.cssText = `
             position: absolute;
@@ -373,17 +354,16 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
             transform: translate(-50%, -50%) scale(0);
             animation: ripple 0.5s ease-out forwards;
           `;
-          
-          this.style.position = 'relative';
-          this.style.overflow = 'hidden';
-          this.appendChild(ripple);
-          
+
+          (this as HTMLElement).style.position = 'relative';
+          (this as HTMLElement).style.overflow = 'hidden';
+          (this as HTMLElement).appendChild(ripple);
+
           setTimeout(() => ripple.remove(), 500);
         });
       });
     }
 
-    // 8. Smooth counter animation for stats
     function initCounters() {
       const counterObserver = new IntersectionObserver(
         (entries) => {
@@ -395,7 +375,7 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
                 const duration = 1500;
                 const step = (now: number) => {
                   const progress = Math.min(now / duration, 1);
-                  const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                  const eased = 1 - Math.pow(1 - progress, 3);
                   counter.textContent = Math.floor(target * eased).toLocaleString();
                   if (progress < 1) requestAnimationFrame(step);
                 };
@@ -413,7 +393,6 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
       });
     }
 
-    // Initialize all animations
     initEntranceAnimations();
     initScrollReveal();
     initNavSpy();
@@ -492,12 +471,11 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
           if (study.id === 'nylekitho' && study.posUrl && study.posCredentials && study.posCredentials.length > 0) {
             primLink.href = study.liveUrl;
             primLink.textContent = currentLang === 'id' ? study.buttonLabelId : study.buttonLabelEn;
-            
-            // Update secondary link for POS with credentials in title
+
             if (secLink) {
               secLink.href = study.posUrl;
               secLink.textContent = currentLang === 'id' ? study.posLabelId : study.posLabelEn;
-              secLink.title = study.posCredentials.map(c => `${c.role}: ${c.username} / ${c.password}`).join('; ');
+              secLink.title = study.posCredentials.map((c: any) => `${c.role}: ${c.username} / ${c.password}`).join('; ');
               secLink.classList.remove('hidden');
             }
           } else {

@@ -1,69 +1,146 @@
 ---
+/**
+ * Navigasi terpadu:
+ * - Makna ikon (semantik) identik 100% antara Desktop & Mobile.
+ * - Gaya visual dibedakan:
+ *   1. Desktop Sidebar: Filled/Duotone Solid Icons + indikator bilah vertikal aktif.
+ *   2. Mobile Bottom Bar: Crisp Outline/Stroke Icons + indikator titik aktif & top header actions.
+ */
 const navItems = [
-  { id: 'about', labelId: 'Profil & Ringkasan', labelEn: 'Profile & Overview', shortId: 'Profil', shortEn: 'Profile', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z' },
-  { id: 'skills', labelId: 'Tech Stack & Keahlian', labelEn: 'Tech Stack & Skills', shortId: 'Stack', shortEn: 'Stack', icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4' },
-  { id: 'projects', labelId: 'Studi Kasus Real', labelEn: 'Real Case Studies', shortId: 'Proyek', shortEn: 'Projects', icon: 'M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2-2zM8 5v4M16 5v4' },
-  { id: 'testimonials', labelId: 'Ulasan Klien', labelEn: 'Client Reviews', shortId: 'Ulasan', shortEn: 'Reviews', icon: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.18-3.25z' },
-  { id: 'contact', labelId: 'Hubungi Saya', labelEn: 'Contact Me', shortId: 'Kontak', shortEn: 'Contact', icon: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2v12h16V6H4z' },
+  {
+    id: 'about',
+    labelId: 'Profil & Ringkasan',
+    labelEn: 'Profile & Overview',
+    shortId: 'Profil',
+    shortEn: 'Profile',
+    // Ikon User Profile (Semantik sama)
+    desktopFill: 'M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-7 18a7 7 0 0 1 14 0 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z',
+    mobileStroke: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+  },
+  {
+    id: 'skills',
+    labelId: 'Tech Stack & Keahlian',
+    labelEn: 'Tech Stack & Skills',
+    shortId: 'Stack',
+    shortEn: 'Stack',
+    // Ikon Code / Tech Stack (Semantik sama)
+    desktopFill: 'M14.7 3.3a1 1 0 0 1 .6 1.3l-4.6 15a1 1 0 1 1-1.9-.6l4.6-15a1 1 0 0 1 1.3-.7ZM7.7 7.3a1 1 0 0 1 0 1.4L4.4 12l3.3 3.3a1 1 0 0 1-1.4 1.4l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0Zm8.6 0a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4-1.4l3.3-3.3-3.3-3.3a1 1 0 0 1 0-1.4Z',
+    mobileStroke: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+  },
+  {
+    id: 'projects',
+    labelId: 'Studi Kasus Real',
+    labelEn: 'Real Case Studies',
+    shortId: 'Proyek',
+    shortEn: 'Projects',
+    // Ikon Briefcase / Portfolio Projects (Semantik sama)
+    desktopFill: 'M9 3a2 2 0 0 0-2 2v1H4a2 2 0 0 0-2 2v3h20V8a2 2 0 0 0-2-2h-3V5a2 2 0 0 0-2-2H9Zm0 3V5h6v1H9Zm-7 7v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5H2Z',
+    mobileStroke: 'M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Zm6-2v2m6-2v2',
+  },
+  {
+    id: 'testimonials',
+    labelId: 'Ulasan Klien',
+    labelEn: 'Client Reviews',
+    shortId: 'Ulasan',
+    shortEn: 'Reviews',
+    // Ikon Star / Client Reviews (Semantik sama)
+    desktopFill: 'M12 2.25a.9.9 0 0 1 .81.5l2.58 5.23 5.77.84a.9.9 0 0 1 .5 1.54l-4.18 4.07.99 5.75a.9.9 0 0 1-1.31.95L12 18.41l-5.16 2.72a.9.9 0 0 1-1.31-.95l.99-5.75-4.18-4.07a.9.9 0 0 1 .5-1.54l5.77-.84 2.58-5.23a.9.9 0 0 1 .81-.5Z',
+    mobileStroke: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.18-3.25L12 2Z',
+  },
+  {
+    id: 'contact',
+    labelId: 'Hubungi Saya',
+    labelEn: 'Contact Me',
+    shortId: 'Kontak',
+    shortEn: 'Contact',
+    // Ikon Mail / Contact (Semantik sama)
+    desktopFill: 'M4 4h16a2 2 0 0 1 2 2v1.3l-10 5.9L2 7.3V6a2 2 0 0 1 2-2Zm-2 5.6V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9.6l-9.49 5.6a1 1 0 0 1-1.02 0L2 9.6Z',
+    mobileStroke: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Zm18 2-10 6L2 6',
+  },
 ];
 ---
 
-<!-- Mobile Top Header -->
-<header class="lg:hidden sticky top-0 z-40 h-14 px-4 bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
-  <a href="#about" class="flex items-center gap-2">
-    <div class="w-8 h-8 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 flex-shrink-0 shadow-sm">
-      <img
-        src="/assets/profile.jpg"
-        alt="Muhammad Rizqi"
-        class="w-full h-full object-cover object-top"
-        onerror="this.onerror=null; this.src='/assets/profile.png';"
-      />
+<!-- Mobile & Tablet Top Header (< 1024px) -->
+<header class="lg:hidden sticky top-0 z-40 pt-safe bg-white/90 dark:bg-[#0d1322]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/90 transition-colors">
+  <div class="h-14 px-4 sm:px-6 max-w-5xl mx-auto flex items-center justify-between gap-2">
+    <!-- Brand Identity -->
+    <a href="#about" class="flex items-center gap-2.5 min-w-0 group">
+      <div class="w-8 h-8 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 flex-shrink-0 shadow-sm">
+        <img
+          src="/assets/profile.jpg"
+          alt="Muhammad Rizqi"
+          class="w-full h-full object-cover object-top"
+          onerror="this.onerror=null; this.src='/assets/profile.png';"
+        />
+      </div>
+      <div class="flex flex-col leading-none truncate">
+        <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white truncate">
+          rizqidev
+        </span>
+        <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">
+          Muhammad Rizqi
+        </span>
+      </div>
+    </a>
+
+    <!-- Mobile Action Controls: GitHub, Language, Theme -->
+    <div class="flex items-center gap-1.5 flex-shrink-0">
+      <a
+        href="https://github.com/rzq321"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub Profile"
+        title="GitHub (rzq321)"
+        class="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-slate-200/90 dark:border-slate-700/90 bg-slate-50/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand hover:text-brand dark:hover:text-brand-light transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        data-lang-toggle
+        class="h-8 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-slate-700/90 bg-slate-50/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all"
+        aria-label="Switch Language"
+        title="Ganti Bahasa (ID / EN)"
+      >
+        <svg class="w-3.5 h-3.5 text-brand dark:text-brand-light flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+        </svg>
+        <span class="lang-badge text-[11px] font-bold tracking-tight">ID</span>
+      </button>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle Theme"
+        title="Ubah Tema Tampilan"
+        class="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-slate-200/90 dark:border-slate-700/90 bg-slate-50/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all"
+      >
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" />
+          <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
     </div>
-    <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">
-      rizqidev
-    </span>
-  </a>
-
-  <div class="flex items-center gap-1.5">
-    <button
-      type="button"
-      data-lang-toggle
-      class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all"
-      aria-label="Switch Language"
-    >
-      <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-      </svg>
-    </button>
-
-    <button
-      type="button"
-      data-theme-toggle
-      aria-label="Toggle Dark Mode"
-      class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all"
-    >
-      <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="5" />
-        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-      </svg>
-      <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-    </button>
   </div>
 </header>
 
-<!-- Desktop Sidebar Rail -->
+<!-- Desktop Sidebar Rail (>= 1024px) — Proporsi Ergonomis 248px / 76px -->
 <aside
   id="app-sidebar"
-  class="sidebar-transition hidden lg:flex lg:fixed lg:top-0 lg:left-0 lg:z-50 lg:h-screen lg:w-[268px] lg:translate-x-0 bg-white/95 dark:bg-[#0d1322]/95 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800/90 flex flex-col justify-between py-6 px-4 select-none"
+  class="sidebar-transition hidden lg:flex lg:fixed lg:top-0 lg:left-0 lg:z-50 lg:h-screen lg:w-[248px] bg-white/95 dark:bg-[#0d1322]/95 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800/90 flex-col justify-between py-5 px-3 select-none"
   data-collapsed="false"
 >
-  <!-- Top Profile Header -->
+  <!-- Top Profile & Collapse Header -->
   <div>
-    <div class="flex items-center justify-between px-2 pb-6 border-b border-slate-100 dark:border-slate-800/80">
-      <a href="#about" class="flex items-center gap-3 overflow-hidden flex-1 min-w-0">
-        <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 flex-shrink-0 shadow-sm sidebar-avatar">
+    <div class="sidebar-header flex items-center justify-between gap-2 px-1.5 pb-5 border-b border-slate-100 dark:border-slate-800/80">
+      <a href="#about" class="sidebar-brand-link flex items-center gap-2.5 overflow-hidden flex-1 min-w-0">
+        <div class="sidebar-avatar relative w-9 h-9 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 flex-shrink-0 shadow-sm">
           <img
             src="/assets/profile.jpg"
             alt="Muhammad Rizqi"
@@ -71,11 +148,11 @@ const navItems = [
             onerror="this.onerror=null; this.src='/assets/profile.png';"
           />
         </div>
-        <div class="sidebar-label transition-all duration-200 overflow-hidden whitespace-nowrap sidebar-profile-text">
-          <p class="font-bold text-sm text-slate-900 dark:text-white truncate">
+        <div class="sidebar-profile-text overflow-hidden whitespace-nowrap">
+          <p class="font-bold text-[13px] text-slate-900 dark:text-white truncate leading-tight">
             Muhammad Rizqi
           </p>
-          <p class="text-[11px] font-medium text-brand dark:text-brand-light truncate">
+          <p class="text-[11px] font-semibold text-brand dark:text-brand-light truncate mt-0.5">
             rizqidev
           </p>
         </div>
@@ -85,33 +162,41 @@ const navItems = [
       <button
         type="button"
         id="sidebar-collapse-btn"
-        aria-label="Collapse Sidebar"
-        aria-expanded="false"
-        class="hidden lg:flex w-7 h-7 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-brand hover:border-brand hover:bg-brand/5 transition-all flex-shrink-0 sidebar-collapse-btn"
+        aria-label="Perkecil atau Perluas Sidebar"
+        aria-expanded="true"
+        title="Perkecil / Perluas Sidebar"
+        class="sidebar-collapse-btn w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200/90 dark:border-slate-700/90 bg-slate-50/80 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 hover:text-brand hover:border-brand hover:bg-brand/5 transition-all flex-shrink-0"
       >
-        <svg id="collapse-chevron" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg id="collapse-chevron" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
     </div>
 
-    <!-- Navigation Links dengan Active Scroll-Spy -->
-    <nav class="mt-6 space-y-1" aria-label="Main Navigation">
+    <!-- Desktop Navigation Links (Solid/Filled Icons) -->
+    <nav class="mt-5 space-y-1" aria-label="Main Navigation">
       {navItems.map((item) => (
         <a
           href={`#${item.id}`}
           data-nav-link={item.id}
-          class="nav-rail-item group relative flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all sidebar-nav-item"
+          title={item.labelId}
+          class="nav-rail-item sidebar-nav-item group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all"
         >
-          <!-- Active Left Pill -->
-          <span class="active-indicator absolute left-0 w-1 h-5 rounded-r-full bg-brand opacity-0 transition-opacity"></span>
+          <!-- Active Left Vertical Indicator -->
+          <span class="active-indicator absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-brand opacity-0 transition-opacity"></span>
 
-          <svg class="w-5 h-5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors sidebar-nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
+          <!-- Desktop Solid Icon (Semantik sama dengan Mobile, Tipe Solid/Filled) -->
+          <svg
+            class="sidebar-nav-icon w-[18px] h-[18px] flex-shrink-0 text-slate-400 dark:text-slate-500 group-hover:text-brand dark:group-hover:text-brand-light transition-colors"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path fill-rule="evenodd" clip-rule="evenodd" d={item.desktopFill} />
           </svg>
 
           <span
-            class="sidebar-label whitespace-nowrap overflow-hidden transition-all duration-200 sidebar-nav-text"
+            class="sidebar-nav-text whitespace-nowrap overflow-hidden"
             data-lang-id={item.labelId}
             data-lang-en={item.labelEn}
           >
@@ -122,33 +207,34 @@ const navItems = [
     </nav>
   </div>
 
-  <!-- Bottom Controls: Language, Theme & GitHub -->
+  <!-- Desktop Bottom Controls: Language, Theme & GitHub -->
   <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2 sidebar-footer">
-    <div class="flex items-center gap-2 px-1">
+    <div class="sidebar-footer-row flex items-center gap-2">
       <button
         type="button"
         data-lang-toggle
-        class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all sidebar-footer-btn"
+        title="Ganti Bahasa (ID / EN)"
         aria-label="Switch Language"
+        class="sidebar-footer-btn flex-1 h-9 flex items-center justify-center gap-2 px-2.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all"
       >
-        <svg class="w-4 h-4 text-brand flex-shrink-0 sidebar-footer-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+        <svg class="w-4 h-4 text-brand dark:text-brand-light flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 9h-3.17a15.3 15.3 0 0 0-1.18-5.02A8.03 8.03 0 0 1 18.93 11ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26Zm.81 2h3.17c.31 1.79.88 3.49 1.66 5.02A8.03 8.03 0 0 1 5.07 16Zm3.17-8H5.07a8.03 8.03 0 0 1 4.83-5.02A15.3 15.3 0 0 0 8.24 8ZM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96ZM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2Zm.25 5.02c.78-1.53 1.35-3.23 1.66-5.02h3.17a8.03 8.03 0 0 1-4.83 5.02ZM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38Z" />
         </svg>
-        <span class="lang-badge sidebar-footer-text">ID / EN</span>
+        <span class="lang-badge sidebar-footer-text whitespace-nowrap">ID / EN</span>
       </button>
 
       <button
         type="button"
         data-theme-toggle
         aria-label="Toggle Theme"
-        class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-canvas dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all flex-shrink-0 sidebar-footer-btn sidebar-theme-btn"
+        title="Ubah Tema (Terang / Gelap)"
+        class="sidebar-footer-btn sidebar-theme-btn w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-brand hover:bg-brand/5 transition-all flex-shrink-0"
       >
-        <svg class="w-4 h-4 hidden dark:block text-amber-400 sidebar-footer-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="5" />
-          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm-1-17h2v3h-2V1Zm0 19h2v3h-2v-3ZM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93ZM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121Zm2.121-14.85 1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121ZM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121ZM23 11v2h-3v-2h3ZM4 11v2H1v-2h3Z" />
         </svg>
-        <svg class="w-4 h-4 block dark:hidden text-slate-700 sidebar-footer-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11.38 2.019a7.5 7.5 0 1 0 10.6 10.6C21.662 17.854 17.316 22 12.001 22 6.477 22 2 17.523 2 12c0-5.315 4.146-9.661 9.38-9.981Z" />
         </svg>
       </button>
     </div>
@@ -157,41 +243,54 @@ const navItems = [
       href="https://github.com/rzq321"
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/60 hover:bg-brand hover:text-white transition-all sidebar-footer-btn sidebar-github-btn"
+      title="GitHub: github.com/rzq321"
+      class="sidebar-footer-btn sidebar-github-btn h-9 flex items-center gap-2.5 px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100/90 dark:bg-slate-800/70 hover:bg-brand hover:text-white transition-all"
     >
-      <i class="devicon-github-original text-base flex-shrink-0 sidebar-footer-icon"></i>
-      <span class="sidebar-label truncate sidebar-footer-text">github.com/rzq321</span>
+      <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+      </svg>
+      <span class="sidebar-footer-text truncate">github.com/rzq321</span>
     </a>
   </div>
 </aside>
 
-<!-- Mobile Bottom Navigation Bar -->
-<nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0d1322]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-safe">
-  <div class="grid grid-cols-5 gap-0.5 px-1.5 py-1.5">
-    <a href="#about" data-nav-link="about" class="nav-rail-item group relative flex flex-col items-center gap-1 px-2 py-2 rounded-xl text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all" data-lang-id="Profil" data-lang-en="Profile">
-      <span class="active-indicator absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand opacity-0 transition-opacity"></span>
-      <svg class="w-5.5 h-5.5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>
-      <span class="whitespace-nowrap truncate max-w-[48px] text-[10px] leading-tight">Profil</span>
-    </a>
-    <a href="#skills" data-nav-link="skills" class="nav-rail-item group relative flex flex-col items-center gap-1 px-2 py-2 rounded-xl text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all" data-lang-id="Stack" data-lang-en="Stack">
-      <span class="active-indicator absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand opacity-0 transition-opacity"></span>
-      <svg class="w-5.5 h-5.5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-      <span class="whitespace-nowrap truncate max-w-[48px] text-[10px] leading-tight">Stack</span>
-    </a>
-    <a href="#projects" data-nav-link="projects" class="nav-rail-item group relative flex flex-col items-center gap-1 px-2 py-2 rounded-xl text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all" data-lang-id="Proyek" data-lang-en="Projects">
-      <span class="active-indicator absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand opacity-0 transition-opacity"></span>
-      <svg class="w-5.5 h-5.5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2-2zM8 5v4M16 5v4"/></svg>
-      <span class="whitespace-nowrap truncate max-w-[48px] text-[10px] leading-tight">Proyek</span>
-    </a>
-    <a href="#testimonials" data-nav-link="testimonials" class="nav-rail-item group relative flex flex-col items-center gap-1 px-2 py-2 rounded-xl text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all" data-lang-id="Ulasan" data-lang-en="Reviews">
-      <span class="active-indicator absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand opacity-0 transition-opacity"></span>
-      <svg class="w-5.5 h-5.5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.18-3.25z"/></svg>
-      <span class="whitespace-nowrap truncate max-w-[48px] text-[10px] leading-tight">Ulasan</span>
-    </a>
-    <a href="#contact" data-nav-link="contact" class="nav-rail-item group relative flex flex-col items-center gap-1 px-2 py-2 rounded-xl text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all" data-lang-id="Kontak" data-lang-en="Contact">
-      <span class="active-indicator absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand opacity-0 transition-opacity"></span>
-      <svg class="w-5.5 h-5.5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2v12h16V6H4z"/></svg>
-      <span class="whitespace-nowrap truncate max-w-[48px] text-[10px] leading-tight">Kontak</span>
-    </a>
+<!-- Mobile Bottom Navigation Bar (< 1024px) — Crisp Outline Icons (Tipe berbeda dengan Desktop, Semantik identik) -->
+<nav
+  aria-label="Mobile Navigation"
+  class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0d1322]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/90 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-safe"
+>
+  <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 px-2 py-1.5">
+    {navItems.map((item) => (
+      <a
+        href={`#${item.id}`}
+        data-nav-link={item.id}
+        class="nav-rail-item group relative flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all"
+      >
+        <!-- Active Top Dot Indicator -->
+        <span class="active-indicator absolute top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-brand opacity-0 transition-opacity"></span>
+
+        <!-- Mobile Outline Icon (Semantik sama dengan Desktop, Tipe Outline/Stroke) -->
+        <svg
+          class="w-5 h-5 flex-shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-brand dark:group-hover:text-brand-light transition-colors"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d={item.mobileStroke} />
+        </svg>
+
+        <span
+          class="whitespace-nowrap truncate max-w-[56px] text-[10px] leading-tight"
+          data-lang-id={item.shortId}
+          data-lang-en={item.shortEn}
+        >
+          {item.shortId}
+        </span>
+      </a>
+    ))}
   </div>
 </nav>
