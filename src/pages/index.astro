@@ -29,8 +29,8 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
   <script>
     const i18nDict: Record<string, { id: string; en: string }> = {
       hero_title: {
-        id: 'Membangun Sistem Web & Produk Digital yang Presisi, Cepat, dan Siap Berkembang.',
-        en: 'Building Web Systems & Digital Products that are Precise, Fast, and Scalable.',
+        id: 'Fullstack Web Developer',
+        en: 'Fullstack Web Developer',
       },
       hero_desc: {
         id: 'Lulusan S1 Sistem Informasi (Universitas Amikom Purwokerto) dengan spesialisasi pada Fullstack Web Development, UI/UX Design, System Analysis, dan Software Quality Assurance. Membantu bisnis mengubah kebutuhan operasional menjadi aplikasi web modern.',
@@ -41,8 +41,12 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
       card_focus_label: { id: 'Fokus Utama', en: 'Core Focus' },
       card_stack_label: { id: 'Arsitektur Andalan', en: 'Primary Stack' },
       card_loc_val: {
-        id: 'Purwokerto, Jawa Tengah — Remote & On-Site',
-        en: 'Purwokerto, Central Java — Remote & On-Site',
+        id: 'Purwokerto, Jawa Tengah - Remote & On-Site',
+        en: 'Purwokerto, Central Java - Remote & On-Site',
+      },
+      card_edu_val: {
+        id: 'S1 Sistem Informasi • Universitas Amikom Purwokerto',
+        en: 'Information Systems • Amikom Purwokerto University',
       },
       skills_eyebrow: { id: 'Tech Stack & Matriks Kemampuan', en: 'Tech Stack & Skill Matrix' },
       skills_title: { id: 'Teknologi & Perangkat Pengembangan', en: 'Technologies & Development Tools' },
@@ -443,7 +447,7 @@ import CaseStudyModal from '../components/CaseStudyModal.astro';
             galleryEl.innerHTML = `
               <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
                 <img src="/assets/situsindo-mockup.jpg" alt="Mockup CV Situsindo Prima" class="w-full max-h-64 object-cover object-top" />
-                <p class="px-4 py-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">UI Redesign Mockup — CV. Situsindo Prima (Figma)</p>
+                <p class="px-4 py-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">UI Redesign Mockup - CV. Situsindo Prima (Figma)</p>
               </div>
             `;
             galleryEl.classList.remove('hidden');

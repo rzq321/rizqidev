@@ -220,7 +220,7 @@ export const caseStudies: CaseStudy[] = [
     categoryId: 'Fullstack Web & Sistem POS Real-Time',
     categoryEn: 'Fullstack Web & Real-Time POS System',
     titleId: 'E-Menu & Sistem POS Restoran Nasi Goreng Nylekitho',
-    titleEn: 'E-Menu & POS System — Nasi Goreng Nylekitho Restaurant',
+    titleEn: 'E-Menu & POS System - Nasi Goreng Nylekitho Restaurant',
     summaryId:
       'Transformasi digital pemesanan meja berbasis QR Code yang terhubung langsung dengan dashboard kasir (POS) dapur secara real-time menggunakan Firebase Realtime Database.',
     summaryEn:
@@ -264,7 +264,7 @@ export const caseStudies: CaseStudy[] = [
     categoryId: 'UI/UX Design & Digital Branding (MBKM 2025)',
     categoryEn: 'UI/UX Design & Digital Branding (MBKM 2025)',
     titleId: 'Redesign UI Website & Identitas Digital CV. Situsindo Prima',
-    titleEn: 'Website UI Redesign & Digital Identity — CV. Situsindo Prima',
+    titleEn: 'Website UI Redesign & Digital Identity - CV. Situsindo Prima',
     summaryId:
       'Perancangan ulang antarmuka website profil perusahaan menggunakan pendekatan User-Centered Design (UCD), lengkap dengan prototipe interaktif Figma, manual book sistem, dan strategi konten.',
     summaryEn:
@@ -297,8 +297,8 @@ export const caseStudies: CaseStudy[] = [
     id: 'tjakra',
     categoryId: 'Fullstack Web Application',
     categoryEn: 'Fullstack Web Application',
-    titleId: 'Sistem Booking & Manajemen Kost — The Tjakra Mulawarman',
-    titleEn: 'Boarding House Booking & Management System — The Tjakra Mulawarman',
+    titleId: 'Sistem Booking & Manajemen Kost - The Tjakra Mulawarman',
+    titleEn: 'Boarding House Booking & Management System - The Tjakra Mulawarman',
     summaryId:
       'Platform reservasi kamar dan pengelolaan operasional properti hunian di Semarang dengan arsitektur modern berbasis Next.js, TypeScript, Laravel, dan Firebase.',
     summaryEn:
@@ -329,8 +329,8 @@ export const caseStudies: CaseStudy[] = [
     id: 'courtfinderr',
     categoryId: 'Enterprise Web & Distributed Systems',
     categoryEn: 'Enterprise Web & Distributed Systems',
-    titleId: 'CourtFinderr — Sistem Reservasi Lapangan Olahraga',
-    titleEn: 'CourtFinderr — Sports Court Reservation System',
+    titleId: 'CourtFinderr - Sistem Reservasi Lapangan Olahraga',
+    titleEn: 'CourtFinderr - Sports Court Reservation System',
     summaryId:
       'Aplikasi web pemesanan jadwal lapangan olahraga berbasis arsitektur terdistribusi menggunakan C# ASP.NET MVC, Entity Framework, dan SQL Server.',
     summaryEn:
