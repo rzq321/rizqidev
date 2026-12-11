@@ -175,16 +175,32 @@
 
 .card-lift {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 30px -14px rgb(15 23 42 / 0.1);
 }
 
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+  border-color: rgb(13 148 136 / 0.35);
+  box-shadow: 0 2px 4px rgb(15 23 42 / 0.06), 0 24px 44px -16px rgb(13 148 136 / 0.22), 0 18px 36px -18px rgb(15 23 42 / 0.18);
+}
+
+.dark .card-lift {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 30px -14px rgb(0 0 0 / 0.45);
 }
 
 .dark .card-lift:hover {
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+  border-color: rgb(20 184 166 / 0.4);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 44px -16px rgb(0 0 0 / 0.55), 0 18px 36px -18px rgb(20 184 166 / 0.18);
+}
+
+#contact-form {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.12);
+}
+
+.dark #contact-form {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -12px rgb(0 0 0 / 0.5);
 }
 
 .progress-fill {
@@ -324,5 +340,75 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ===== BUTTONS: subtle elevation, smooth hover lift, tactile press (colors unchanged) ===== */
+@layer utilities {
+  button[type],
+  #projects article a,
+  #modal-primary-link,
+  #modal-secondary-link,
+  .sidebar-github-btn,
+  header a[href='https://github.com/rzq321'],
+  #about a[href='#projects'],
+  #about a[href='#contact'] {
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                color 0.18s ease;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 6px 16px -8px rgb(15 23 42 / 0.18);
+  }
+
+  button[type]:hover,
+  #projects article a:hover,
+  #modal-primary-link:hover,
+  #modal-secondary-link:hover,
+  .sidebar-github-btn:hover,
+  header a[href='https://github.com/rzq321']:hover,
+  #about a[href='#projects']:hover,
+  #about a[href='#contact']:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgb(15 23 42 / 0.08), 0 12px 24px -8px rgb(15 23 42 / 0.22);
+  }
+
+  button[type]:active,
+  #projects article a:active,
+  #modal-primary-link:active,
+  #modal-secondary-link:active,
+  .sidebar-github-btn:active,
+  header a[href='https://github.com/rzq321']:active,
+  #about a[href='#projects']:active,
+  #about a[href='#contact']:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 10px -6px rgb(15 23 42 / 0.16);
+  }
+
+  #about a[href='#projects'],
+  #about a[href='#contact'],
+  #modal-primary-link,
+  #modal-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #modal-secondary-link.hidden {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button[type]:hover,
+    #projects article a:hover,
+    #modal-primary-link:hover,
+    #modal-secondary-link:hover,
+    .sidebar-github-btn:hover,
+    header a[href='https://github.com/rzq321']:hover,
+    #about a[href='#projects']:hover,
+    #about a[href='#contact']:hover {
+      transform: none;
+    }
   }
 }
